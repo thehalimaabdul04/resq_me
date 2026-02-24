@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 
+// import your pages
+import 'sos_page.dart';
+import 'history_page.dart';
+import 'settings_page.dart';
+
+
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -8,7 +14,7 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
-  int _currentIndex = 2; // Settings tab
+  int _currentIndex = 0; // SOS is first
 
   final List<Widget> _pages = const [
     SosPage(),
@@ -26,11 +32,13 @@ class _HomeShellState extends State<HomeShell> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) {
-          setState(() => _currentIndex = index);
+          setState(() {
+            _currentIndex = index;
+          });
         },
         items: const [
           BottomNavigationBarItem(
-            icon: Icon(Icons.warning),
+            icon: Icon(Icons.home),
             label: 'SOS',
           ),
           BottomNavigationBarItem(

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
-import 'home_page.dart';
+import 'sos_page.dart';
 
 
 class OtpPage extends StatefulWidget {
@@ -226,7 +226,7 @@ class _OtpPageState extends State<OtpPage> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (_) => const HomePage(),
+          builder: (_) => const SosPage(),
         ),
       );
     },

@@ -1,20 +1,19 @@
 import 'package:flutter/material.dart';
 
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+class SosPage extends StatefulWidget {
+  const SosPage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  State<SosPage> createState() => _SosPageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _SosPageState extends State<SosPage> {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
 
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 250, 249, 250),
-      bottomNavigationBar: _bottomNav(),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -69,7 +68,7 @@ class _HomePageState extends State<HomePage> {
       children: [
         const CircleAvatar(
           radius: 22,
-          backgroundImage: AssetImage('assets/images/avatar.png'), // optional
+          backgroundImage: AssetImage('assets/images/avatar.png'),
         ),
         const SizedBox(width: 10),
         const Column(
@@ -86,9 +85,9 @@ class _HomePageState extends State<HomePage> {
           ],
         ),
         const Spacer(),
-        CircleAvatar(
-          backgroundColor:Color.fromARGB(255, 24, 43, 150),
-          child: const Icon(Icons.notifications, color: Colors.white),
+        const CircleAvatar(
+          backgroundColor: Color.fromARGB(255, 24, 43, 150),
+          child: Icon(Icons.notifications, color: Colors.white),
         ),
       ],
     );
@@ -151,12 +150,15 @@ class _HomePageState extends State<HomePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          const Text(
             'Not sure? Chat with AI',
-            style: TextStyle(fontWeight: FontWeight.bold, color: Color.fromARGB(255, 24, 43, 150)),
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              color: Color.fromARGB(255, 24, 43, 150),
+            ),
           ),
-          SizedBox(height: 6),
-           Text(
+          const SizedBox(height: 6),
+          const Text(
             'Describe what happened. I\'ll assess and help you.',
             style: TextStyle(color: Color.fromARGB(255, 24, 43, 150)),
           ),
@@ -177,7 +179,8 @@ class _HomePageState extends State<HomePage> {
                   icon: const Icon(Icons.mic),
                   label: const Text('Voice Help'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Color.fromARGB(255, 24, 43, 150),
+                    backgroundColor:
+                        const Color.fromARGB(255, 24, 43, 150),
                   ),
                 ),
               ),
@@ -195,21 +198,36 @@ class _HomePageState extends State<HomePage> {
       children: [
         const Text(
           'Quick Actions',
-          style: TextStyle(fontWeight: FontWeight.bold, color: Color.fromARGB(255, 24, 43, 150)),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Color.fromARGB(255, 24, 43, 150),
+          ),
         ),
         const SizedBox(height: 12),
         GridView.count(
           crossAxisCount: 2,
-           childAspectRatio: 1.6,
+          childAspectRatio: 1.6,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           crossAxisSpacing: 12,
           mainAxisSpacing: 12,
           children: const [
-            _QuickCard(icon: Icons.report_outlined, label: 'Report for someone'),
-            _QuickCard(icon: Icons.medical_services, label: 'First aid guide'),
-            _QuickCard(icon: Icons.contacts_outlined, label: 'Emergency contacts'),
-            _QuickCard(icon: Icons.person, label: 'Medical profile'),
+            _QuickCard(
+              icon: Icons.report_outlined,
+              label: 'Report for someone',
+            ),
+            _QuickCard(
+              icon: Icons.medical_services,
+              label: 'First aid guide',
+            ),
+            _QuickCard(
+              icon: Icons.contacts_outlined,
+              label: 'Emergency contacts',
+            ),
+            _QuickCard(
+              icon: Icons.person,
+              label: 'Medical profile',
+            ),
           ],
         ),
       ],
@@ -226,7 +244,8 @@ class _HomePageState extends State<HomePage> {
       ),
       child: const Row(
         children: [
-          Icon(Icons.info, color:Color.fromARGB(255, 24, 43, 150)),
+          Icon(Icons.info,
+              color: Color.fromARGB(255, 24, 43, 150)),
           SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -238,32 +257,10 @@ class _HomePageState extends State<HomePage> {
       ),
     );
   }
-
-  /// ---------------- BOTTOM NAV ----------------
-  Widget _bottomNav() {
-    return BottomNavigationBar(
-      currentIndex: 0,
-      selectedItemColor:Color.fromARGB(255, 24, 43, 150),
-      unselectedItemColor: Colors.grey,
-      items: const [
-        BottomNavigationBarItem(
-          icon: Icon(Icons.warning),
-          label: 'SOS',
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.history),
-          label: 'History',
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.settings),
-          label: 'Settings',
-        ),
-      ],
-    );
-  }
 }
 
 /// ---------------- QUICK ACTION CARD ----------------
+/// ✅ MUST be OUTSIDE `_SosPageState`
 class _QuickCard extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -276,7 +273,7 @@ class _QuickCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding:  EdgeInsets.symmetric(vertical: 26, horizontal: 26),
+      padding: const EdgeInsets.symmetric(vertical: 26, horizontal: 26),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
@@ -290,7 +287,11 @@ class _QuickCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: Color.fromARGB(255, 24, 43, 150), size: 22),
+          Icon(
+            icon,
+            color: const Color.fromARGB(255, 24, 43, 150),
+            size: 22,
+          ),
           const SizedBox(height: 6),
           Text(
             label,

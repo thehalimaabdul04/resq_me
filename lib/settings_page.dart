@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-
-import 'package:flutter/material.dart';
+import 'medical_profile_page.dart'; 
+import 'personal_profile_page.dart';
+import 'emergency_contacts/emergency_contacts_page.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});
@@ -32,13 +33,49 @@ class _SettingsPageState extends State<SettingsPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+
+            /// ACCOUNT
             _sectionTitle('Account'),
             _card([
-              _listItem(Icons.medical_information_outlined, 'Medical profile'),
-              _listItem(Icons.person_outline, 'Account profile'),
-              _listItem(Icons.contacts_outlined, 'Emergency contact'),
+              _listItem(
+                Icons.medical_information_outlined,
+                'Medical profile',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const MedicalProfilePage(),
+                    ),
+                  );
+                },
+              ),
+              _listItem(
+                Icons.person_outline,
+                'Account profile',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const PersonalProfilePage(),
+                    ),
+                  );
+                },
+              ),
+              _listItem(
+                Icons.contacts_outlined,
+                'Emergency contact',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const EmergencyContactsPage(),
+                    ),
+                  );
+                },
+              ),
             ]),
 
+            /// NOTIFICATIONS
             _sectionTitle('Notification'),
             _card([
               _switchItem(
@@ -52,25 +89,28 @@ class _SettingsPageState extends State<SettingsPage> {
                 'Live location sharing',
                 liveLocation,
                 (v) => setState(() => liveLocation = v),
-                subtitle:
-                    'Live location will be shared during emergency',
+                subtitle: 'Live location will be shared during emergency',
               ),
               _switchItem(
                 Icons.wifi_protected_setup_outlined,
                 'Contact-auto alert',
                 contactAutoAlert,
                 (v) => setState(() => contactAutoAlert = v),
-                subtitle:
-                    'Your contact will automatically be alerted',
+                subtitle: 'Your contact will automatically be alerted',
               ),
             ]),
 
+            /// APP PREFERENCE
             _sectionTitle('App preference'),
             _card([
-              _listItem(Icons.language_outlined, 'Language',
-                  trailing: const Text('English')),
+              _listItem(
+                Icons.language_outlined,
+                'Language',
+                trailing: const Text('English'),
+              ),
             ]),
 
+            /// PRIVACY
             _sectionTitle('Privacy'),
             _card([
               _listItem(Icons.lock_outline, 'Privacy & Data'),
@@ -78,6 +118,7 @@ class _SettingsPageState extends State<SettingsPage> {
               _listItem(Icons.description_outlined, 'Terms of Service'),
             ]),
 
+            /// SUPPORT
             _sectionTitle('Support'),
             _card([
               _listItem(Icons.info_outline, 'About ResQMe'),
@@ -85,6 +126,7 @@ class _SettingsPageState extends State<SettingsPage> {
               _listItem(Icons.support_agent_outlined, 'Contact support'),
             ]),
 
+            /// DANGER ZONE
             _sectionTitle('Danger Zone'),
             Container(
               decoration: BoxDecoration(
@@ -93,8 +135,10 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               child: const ListTile(
                 leading: Icon(Icons.delete_outline, color: Colors.red),
-                title: Text('Delete Account',
-                    style: TextStyle(color: Colors.red)),
+                title: Text(
+                  'Delete Account',
+                  style: TextStyle(color: Colors.red),
+                ),
                 subtitle: Text(
                   'Permanently erase all your data',
                   style: TextStyle(color: Colors.redAccent),
@@ -103,6 +147,8 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
 
             const SizedBox(height: 20),
+
+            /// LOGOUT
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
@@ -117,7 +163,9 @@ class _SettingsPageState extends State<SettingsPage> {
                 ),
               ),
             ),
+
             const SizedBox(height: 12),
+
             const Center(
               child: Text(
                 'Version 1.1 (MVP)',
@@ -154,6 +202,7 @@ class _SettingsPageState extends State<SettingsPage> {
     IconData icon,
     String title, {
     Widget? trailing,
+    VoidCallback? onTap,
   }) =>
       ListTile(
         leading: CircleAvatar(
@@ -162,7 +211,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
         title: Text(title),
         trailing: trailing ?? const Icon(Icons.chevron_right),
-        onTap: () {},
+        onTap: onTap,
       );
 
   Widget _switchItem(
